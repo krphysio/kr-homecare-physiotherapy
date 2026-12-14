@@ -1,3 +1,4 @@
+
 from flask import Flask, render_template_string
 
 app = Flask(__name__)
@@ -102,6 +103,25 @@ PAGE = r"""
         .contact-item h3 { margin: 0 0 6px; color: #397fae; }
         .contact-item p { margin: 0; color: #536f83; }
         footer { text-align: center; background: #183c5a; color: white; padding: 20px; font-size: 14px; }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 65px;
+            height: 65px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 32px;
+            z-index: 999999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
         @media (max-width: 700px) {
             header { flex-direction: column; align-items: flex-start; }
             nav { gap: 12px; }
@@ -110,25 +130,7 @@ PAGE = r"""
             .field.full { grid-column: auto; }
             .appointment-wrap { padding: 22px; }
         }
-    
-.whatsapp-float {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    width: 65px;
-    height: 65px;
-    background: #25D366;
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    font-size: 32px;
-    z-index: 999999;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-}
-\n</style>
+    </style>
 </head>
 <body>
     <div class="topbar">Home Physiotherapy Services in Bengaluru | Call: 9398446983</div>
@@ -271,18 +273,22 @@ PAGE = r"""
         });
     </script>
 
-<a class="whatsapp-float"
-   href="https://wa.me/919398446983"
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Chat on WhatsApp">✆</a>
-\n</body>
+    <a class="whatsapp-float"
+       href="https://wa.me/919398446983"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">✆</a>
+</body>
 </html>
 """
 
 @app.route("/")
 def home():
     return render_template_string(PAGE)
+
+@app.route("/googlebf0c340fbba23087.html")
+def google_verification():
+    return app.send_static_file("googlebf0c340fbba23087.html")
 
 if __name__ == "__main__":
     app.run(debug=True)
