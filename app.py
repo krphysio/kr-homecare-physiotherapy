@@ -59,8 +59,14 @@ PAGE = r"""
         .hero h2 { font-size: clamp(34px, 5vw, 54px); line-height: 1.12; margin: 12px 0; color: #183c5a; }
         .hero p { font-size: 18px; max-width: 620px; color: #49677e; }
         .primary-btn, .secondary-btn {
-            display: inline-block; padding: 13px 23px; border-radius: 7px;
-            font-weight: 700; margin-top: 15px; cursor: pointer; border: 0; font-size: 15px;
+            display: inline-block;
+            padding: 13px 23px;
+            border-radius: 7px;
+            font-weight: 700;
+            margin-top: 15px;
+            cursor: pointer;
+            border: 0;
+            font-size: 15px;
         }
         .primary-btn { background: #397fae; color: white; }
         .primary-btn:hover { background: #28678f; }
@@ -70,40 +76,71 @@ PAGE = r"""
         .section-heading h2 { color: #183c5a; font-size: 32px; margin: 0 0 8px; }
         .section-heading p { color: #60798c; margin: 0; }
         .services-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 18px; max-width: 1100px; margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            max-width: 1100px;
+            margin: auto;
         }
         .service-card {
-            background: white; border-radius: 12px; padding: 24px;
-            box-shadow: 0 5px 20px rgba(24,60,90,.07); border: 1px solid #e5eef5;
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 5px 20px rgba(24,60,90,.07);
+            border: 1px solid #e5eef5;
         }
         .service-card h3 { margin: 0 0 8px; color: #28678f; font-size: 18px; }
         .service-card p { margin: 0; color: #60798c; font-size: 14px; }
         #appointment { background: #eaf4fb; }
         .appointment-wrap {
-            max-width: 760px; margin: auto; background: white; padding: 32px;
-            border-radius: 14px; box-shadow: 0 8px 28px rgba(24,60,90,.09);
+            max-width: 760px;
+            margin: auto;
+            background: white;
+            padding: 32px;
+            border-radius: 14px;
+            box-shadow: 0 8px 28px rgba(24,60,90,.09);
         }
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
         .field { display: flex; flex-direction: column; gap: 6px; }
         .field.full { grid-column: 1 / -1; }
         label { font-weight: 700; font-size: 14px; }
         input, select, textarea {
-            width: 100%; padding: 12px; border: 1px solid #cbdbe7; border-radius: 7px;
-            font: inherit; color: #183c5a; background: white;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbdbe7;
+            border-radius: 7px;
+            font: inherit;
+            color: #183c5a;
+            background: white;
         }
-        input:focus, select:focus, textarea:focus { outline: 2px solid #9bc7e3; border-color: #397fae; }
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #9bc7e3;
+            border-color: #397fae;
+        }
         textarea { min-height: 90px; resize: vertical; }
         .form-note { font-size: 13px; color: #6b8293; margin: 12px 0 0; }
         .contact-box {
-            max-width: 900px; margin: auto; display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px;
+            max-width: 900px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
         }
-        .contact-item { background: white; padding: 22px; border-radius: 10px; box-shadow: 0 4px 16px rgba(24,60,90,.06); }
+        .contact-item {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(24,60,90,.06);
+        }
         .contact-item h3 { margin: 0 0 6px; color: #397fae; }
         .contact-item p { margin: 0; color: #536f83; }
-        footer { text-align: center; background: #183c5a; color: white; padding: 20px; font-size: 14px; }
-
+        footer {
+            text-align: center;
+            background: #183c5a;
+            color: white;
+            padding: 20px;
+            font-size: 14px;
+        }
         .whatsapp-float {
             position: fixed;
             bottom: 25px;
@@ -121,7 +158,6 @@ PAGE = r"""
             z-index: 999999;
             box-shadow: 0 4px 15px rgba(0,0,0,0.3);
         }
-
         @media (max-width: 700px) {
             header { flex-direction: column; align-items: flex-start; }
             nav { gap: 12px; }
@@ -281,6 +317,17 @@ PAGE = r"""
 </body>
 </html>
 """
+
+
+@app.route("/robots.txt")
+def robots():
+    return """User-agent: *
+Allow: /
+
+Sitemap: https://kr-homecare-physiotherapy.onrender.com/sitemap.xml
+""", 200, {"Content-Type": "text/plain"}
+
+
 @app.route("/sitemap.xml")
 def sitemap():
     return """<?xml version="1.0" encoding="UTF-8"?>
@@ -292,13 +339,17 @@ def sitemap():
     </url>
 </urlset>
 """, 200, {"Content-Type": "application/xml"}
+
+
 @app.route("/")
 def home():
     return render_template_string(PAGE)
 
+
 @app.route("/googlebf0c340fbba23087.html")
 def google_verification():
     return app.send_static_file("googlebf0c340fbba23087.html")
+
 
 if __name__ == "__main__":
     app.run(debug=True)
