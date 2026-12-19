@@ -351,5 +351,10 @@ def google_verification():
     return app.send_static_file("googlebf0c340fbba23087.html")
 
 
+@app.route("/BingSiteAuth.xml")
+def bing_verification():
+    return app.send_static_file("BingSiteAuth.xml")
+
+
 if __name__ == "__main__":
     app.run(debug=True)
